@@ -121,12 +121,12 @@
         const monthlyRevenue = parseFloat(document.getElementById('monthly-revenue').value);
         const teamSize = parseInt(document.getElementById('team-size').value);
         const focusAreas = parseInt(document.getElementById('focus-areas').value);
-        const baseCost = 5000;
-        const savingsPerArea = 2000;
-        const savings = (baseCost + (focusAreas * savingsPerArea)) * (teamSize / 10);
-        const estimatedSavings = monthlyRevenue * 0.15 - savings;
+        const baseRate = 0.08 + (focusAreas * 0.03);
+        const monthlySavings = Math.round(monthlyRevenue * baseRate + teamSize * 180);
+        const annualSavings = monthlySavings * 12;
         const resultsDiv = document.getElementById('results');
-        resultsDiv.innerHTML = `<p>Estimated Savings per Month: $${estimatedSavings.toFixed(2)}</p>
+        resultsDiv.innerHTML = `<p>Estimated Monthly Savings: +$${monthlySavings.toLocaleString()} / mo</p>
+                                <p>Projected Annual Impact: +$${annualSavings.toLocaleString()} / yr</p>
                                 <p><strong>90-Day Roadmap:</strong></p>
                                 <ol>
                                     <li>Assessment of current operations.</li>
@@ -135,6 +135,9 @@
                                     <li>Review and optimization.</li>
                                 </ol>`;
     }
+
+    // Auto-run calculateROI on page load
+    window.onload = calculateROI;
 </script>
 </body>
 </html>
